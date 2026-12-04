@@ -16,11 +16,25 @@ Attendees:  Tony Romero, Carolyn Wendeln, Blake McPeak, Tom Behling, Jax Wysong,
 * Blake: figuring out which parts of A-PK are not covered by regression tests and coming up with tests for those (helped by LLM).  Focusing on scientific correctness more than unit tests.  Mostly standard tests, looking to expand it.  Longer term, want to split up test suite into subsets based on runtime - "quick check" for local development, "long check" for PRs.  Also want to get the GitHub CI set up so it runs on the HPCC to avoid resource limitations and use different architectures.  Also updating the YT frontend for OpenPMD; supports both HDF5 and ADIOS2, also JSON (though JSON is not interesting to us).  This is all in a variety of branches and forks.  Updated frontend seems to work sensibly with AMR grids; particles are as-yet-untested.  Sample data would be very helpful - could use data + expected output that would be helpful.  Main sticking point is that field names are not standardized across Parthenon codes and OpenPMD (will probably use dictionaries to correct this).  Has also developed a first-draft agents.md and skills.md file that could be included in the A-PK repository; do we want to have a defined way that we want agents to interact with our code?
 * Brian: no code development at the moment, just money and admin. (For the record: he is very sad about this.) 
 * Carolyn: not much Spartha development recently.  It's different than AthenaPK b/c it uses finite difference instead of finite volume.  May never get merged into AthenaPK.  Experimenting with non-characteristic reconstruction.  Will extend it to viscosity and resistivity.  Needs to update Spartha to not use legacy packs, will also volunteer to update parthenon-hydro when she does that (this should in principle be straightforward and can leverage Tony's work with A-PK; it's mostly an API update).  (seems to be some consensus that we can be guinea pigs for this.)
-* Ian: 
+* Ian: primarily working on getting Singularity-EOS into AthenaPK.  This will couple to Jax's CT at some point after that's installed.  The big challenge that he's having is making sure the Singulary-EOS inclusion does not impact performance, but it's hitting it to the tune of 3% for just ideal gas EOS runs (which is unacceptable).
 
-## Misc notes/to-dos/discussions:
+## Discussion
+
+* Branches vs. forks?
+  * We have a lot of MSU-specific stuff that doesn't need to go into the broader community.  How much to bog down community with it?
+  * There are 116 branches in A-PK.  With an MSU internal fork we can do a lot of iteration.  Can iterate on CI much more cleanly.
+  * Would like to have a protected "develop" branch (with our internal stuff) and a "prod" branch (main A-PK), both of which are protected, and which we can do nightly CI on.
+  * It is possible to automate opening of PRs in one repository (main AthenaPK) once it's approved in a subsidiary repository (fork of AthenaPK).  We could also have a two-stage review process; internal review within MSU followed by global review (will make the global review easier).
+  * Maybe we can fix the issue with huge numbers of branches to clean up the AthenaPK repository?
+  * Could add tags to PRs for "MSU internal review" as well as "WIP"; add to other stage of the review process.
+  * We need to be more mindful about adding reviewers, and add 5-10 minutes of PR review to every meeting. "PR Triage" session as part of the roundtable for confusing code, etc. We will also use these meetings to assign PR reviewers and keep on top of this.
+  * General consensus seems to be to work in branches within the main AthenaPK repository.  People need to slowly move away from their personal forks into branches in the AthenaPK repository.
+  * **The plan:** Work in branches within the main AthenaPK repository.  Add more tags to the PRs and use to do MSU-internal reviews prior to asking people outside of MSU to review.  People working in forks currently will transition to branches in the main AthenaPK repository over time (and stick with the `username/feature description` convention).  We will use MSU-internal meetings to assign internal reviews and make sure PRs are reviewed in a timely fashion (and discussed if necessary).  We also want to help Philipp with reviewing of others' PRs and we need to figure out how to be good citizens (ask him about this).
+* Documentation is a big issue right now - we need to agree on a format for this and start working on it.  (Need to do this for an AthenaPK v1.0 release.) The docs subdirectory is sparse. We need to try to make this better over time.  Doxygen? Hand-written docs? Format?  Can markdown be rendered with Readthedocs or Mkdocs or something else?  (Blake: lots of options. Standard is to have a readthedocs web page that gets auto-updated.)  Would prefer to not write in rst files, but we'll figure it out.
+
+## Misc notes/to-dos:
 
 * Parthenon-hydro is due for an update, it is very out-of-date compared to the current cutting edge of Parthenon.
 * As per Blake's update: do we want to have a defined way that we want agents to interact with our code? Do we want to standardize using [codegraph](https://github.com/colbymchenry/codegraph)?  This is a point for future discussion.
-
-
+* AthenaPK needs more documentation! What currently exists is insufficient. Figure out how to move forward with this. **Discuss at Jan. 4 all-dev meeting with a proposed solution.**
+* Meet next week in 1515 collaboration space.
