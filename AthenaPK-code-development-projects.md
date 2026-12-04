@@ -6,8 +6,9 @@ The goal of this page is to keep track of AthenaPK-related development projects 
 
 
 * 2nd order constrained transport, with CT-contact and UCT methods, GLM backwards compatibility (Jax Wysong, Michigan State University) ([PR \#195](https://github.com/parthenon-hpc-lab/athenapk/pull/195))
+* Self-gravity (Rahul Pate, University of Hamburg)
 * Tabulated EOS via Singularity-EOS (Ian Freeman, Michigan State University)
-* Ability to use mixed reconstruction (Vinay Kumar, ICTS Bangalore) ([https://github.com/parthenon-hpc-lab/athenapk/pull/183](PR \#183))
+* Ability to use mixed reconstruction (Vinay Kumar, ICTS Bangalore) ([PR \#183](https://github.com/parthenon-hpc-lab/athenapk/pull/183))
 * Star Particle formation and feedback (Martin Fournier, IAP) ([PR \#190](https://github.com/parthenon-hpc-lab/athenapk/pull/190))
 * Inclusion of energy transfer analysis code into AthenaPK for use during runtime (Tom Behling, Michigan State University, building on the standalone Parthenon-based energy transfer code of Lenard Kasslmann and Philipp Grete at Hamburg Observatory)
 
