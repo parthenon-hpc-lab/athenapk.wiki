@@ -1,3 +1,4 @@
 # Developer meeting notes
 
-To be added!
+
+* [[MSU dev meeting 2026‐12‐04]]
