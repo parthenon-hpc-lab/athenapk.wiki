@@ -4,11 +4,12 @@ The goal of this page is to keep track of AthenaPK-related development projects 
 
 ## Projects targeting near-term inclusion in the main branch of AthenaPK
 
-* Inclusion of energy transfer analysis code into AthenaPK for use during runtime (Tom Behling, Michigan State University, building on the standalone Parthenon-based energy transfer code of Lenard Kasslmann and Philipp Grete at Hamburg Observatory)
+
 * 2nd order constrained transport, with CT-contact and UCT methods, GLM backwards compatibility (Jax Wysong, Michigan State University) ([PR \#195](https://github.com/parthenon-hpc-lab/athenapk/pull/195))
 * Tabulated EOS via Singularity-EOS (Ian Freeman, Michigan State University)
 * Ability to use mixed reconstruction (Vinay Kumar, ICTS Bangalore) ([https://github.com/parthenon-hpc-lab/athenapk/pull/183](PR \#183))
 * Star Particle formation and feedback (Martin Fournier, IAP) ([PR \#190](https://github.com/parthenon-hpc-lab/athenapk/pull/190))
+* Inclusion of energy transfer analysis code into AthenaPK for use during runtime (Tom Behling, Michigan State University, building on the standalone Parthenon-based energy transfer code of Lenard Kasslmann and Philipp Grete at Hamburg Observatory)
 
 ## Ongoing or planned projects that will likely be incorporated in the long term
 
